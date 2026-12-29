@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs
+dist/
+**/dist/
+.next/
+**/.next/
+out/
+*.tsbuildinfo
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+**/.env
+**/.env.local
+**/.env.*.local
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# Runtime user uploads (preserve seed images and directory structure)
+backend/uploads/media/*
+!backend/uploads/media/.gitkeep
+backend/uploads/thumbs/*
+!backend/uploads/thumbs/.gitkeep
