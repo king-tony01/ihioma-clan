@@ -1,0 +1,72 @@
+# Production single-stack Docker Compose for Coolify
+# Deploy in Coolify as: + New -> Resource -> Git Repository -> Build Pack: Docker Compose
+# Compose Location: /docker-compose.coolify.yml
+# Attach your domain to the `frontend` service on port 3000.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-community_platform}
+      POSTGRES_USER: ${POSTGRES_USER:-community_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in Coolify environment variables}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-community_user} -d ${POSTGRES_DB:-community_platform}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      DATABASE_URL: postgresql://${POSTGRES_USER:-community_user}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-community_platform}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in Coolify environment variables}
+      CORS_ORIGIN: ${CORS_ORIGIN:-${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}}
+      UPLOAD_DIR: uploads
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-25}
+      PUBLIC_API_URL: ${PUBLIC_API_URL:-${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}}
+      PUBLIC_MEDIA_BASE: ${PUBLIC_MEDIA_BASE:-}
+    expose:
+      - "4000"
+    # Mount media & thumbs separately so the baked-in /app/uploads/seed images stay intact.
+    volumes:
+      - uploads_media:/app/uploads/media
+      - uploads_thumbs:/app/uploads/thumbs
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        BACKEND_INTERNAL_URL: http://backend:4000
+        NEXT_PUBLIC_API_URL: ""
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOSTNAME: 0.0.0.0
+      BACKEND_INTERNAL_URL: http://backend:4000
+      NEXT_PUBLIC_API_URL: ""
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+    expose:
+      - "3000"
+
+volumes:
+  postgres_data:
+  uploads_media:
+  uploads_thumbs:

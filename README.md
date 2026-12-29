@@ -65,6 +65,29 @@ npm run dev            # http://localhost:3000
 
 ---
 
+## Deploy on Coolify (Single Docker Compose Stack)
+
+1. In Coolify, create **+ New → Resource → Git Repository** and select `king-tony01/ihioma-clan` (`main` branch).
+2. Choose **Build Pack:** `Docker Compose`.
+3. Set **Docker Compose Location:** `/docker-compose.coolify.yml`.
+4. Add these environment variables in Coolify:
+   - `POSTGRES_PASSWORD` (required — strong random password)
+   - `JWT_SECRET` (required — strong random secret)
+   - `NEXT_PUBLIC_SITE_URL` (e.g. `https://your-community-domain.org`)
+   - `CORS_ORIGIN` (defaults to `NEXT_PUBLIC_SITE_URL`)
+   - Optional: `POSTGRES_DB`, `POSTGRES_USER`, `MAX_UPLOAD_MB`, `PUBLIC_MEDIA_BASE`
+5. Attach your domain to the **`frontend`** service (port `3000`). Leave `postgres` and `backend` internal.
+6. Deploy — PostgreSQL starts, `backend` automatically runs `node dist/db/migrate.js` on boot, and `frontend` proxies `/api/*` and `/uploads/*` to `http://backend:4000`.
+7. *(Optional, one-time)* To load starter content & demo accounts, open the `backend` container terminal in Coolify and run:
+   ```bash
+   npm run db:seed:prod
+   ```
+   Change the default demo admin password immediately after seeding.
+
+> **Persistent volumes:** `docker-compose.coolify.yml` mounts `uploads_media` and `uploads_thumbs` separately so the committed `uploads/seed/` images remain intact across redeploys.
+
+---
+
 ## Demo Admin Accounts (Seeded Locally)
 
 | Role | Email | Password |

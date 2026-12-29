@@ -3,6 +3,7 @@ import type { NextConfig } from 'next';
 const BACKEND_ORIGIN = process.env.BACKEND_INTERNAL_URL || 'http://127.0.0.1:4000';
 
 const nextConfig: NextConfig = {
+  output: 'standalone',
   images: {
     unoptimized: true,
     remotePatterns: [
