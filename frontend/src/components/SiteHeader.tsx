@@ -36,9 +36,9 @@ export function SiteHeader() {
       <header className="site-header">
         <div className="container header-inner">
           <Link href="/" className="brand-mark" onClick={() => setMenuOpen(false)}>
-            <div className="brand-crest" aria-hidden="true">U</div>
+            <div className="brand-crest" aria-hidden="true">I</div>
             <div>
-              <div className="brand-text-title">Umuora Archive</div>
+              <div className="brand-text-title">Ihioma Clan Archive</div>
               <div className="brand-text-sub">Heritage · Carnival · News</div>
             </div>
           </Link>

@@ -55,7 +55,7 @@ interface OverviewData {
 
 export default function AdminPage() {
   const { user, token, authLoading, login, logout } = useApp();
-  const [email, setEmail] = useState('admin@umuora-archive.org');
+  const [email, setEmail] = useState('admin@ihiomaclan-archive.org');
   const [password, setPassword] = useState('');
   const [loginError, setLoginError] = useState('');
   const [signingIn, setSigningIn] = useState(false);
@@ -418,9 +418,9 @@ export default function AdminPage() {
 
             <div className="alert alert-info" style={{ marginTop: '1.25rem', marginBottom: 0, fontSize: '0.8rem' }}>
               <strong>Demo Accounts (local seed):</strong><br />
-              Super Admin: <code>admin@umuora-archive.org</code> / <code>AdminPass2026!</code><br />
-              Editor: <code>editor@umuora-archive.org</code> / <code>EditorPass2026!</code><br />
-              Archive Mgr: <code>archive@umuora-archive.org</code> / <code>ArchivePass2026!</code>
+              Super Admin: <code>admin@ihiomaclan-archive.org</code> / <code>AdminPass2026!</code><br />
+              Editor: <code>editor@ihiomaclan-archive.org</code> / <code>EditorPass2026!</code><br />
+              Archive Mgr: <code>archive@ihiomaclan-archive.org</code> / <code>ArchivePass2026!</code>
             </div>
           </div>
         </div>

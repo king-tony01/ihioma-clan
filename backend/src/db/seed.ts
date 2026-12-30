@@ -14,8 +14,8 @@ async function seed() {
      ON CONFLICT (slug) DO UPDATE SET name = EXCLUDED.name
      RETURNING id`,
     [
-      'Umuora Autonomous Community',
-      'umuora-community',
+      'Ihioma Clan',
+      'ihioma-clan',
       'Primary community digital home preserving annual carnival media, local history, news, and educational stories.',
     ]
   );
@@ -45,11 +45,11 @@ async function seed() {
      RETURNING id`,
     [
       'Chidi Okafor',
-      'admin@umuora-archive.org',
+      'admin@ihiomaclan-archive.org',
       adminHash,
       sectionId,
       'Community platform steward and technical maintainer.',
-      'Lagos / Umuora',
+      'Lagos / Ihioma Clan',
     ]
   );
   const adminId = superAdmin.rows[0].id;
@@ -61,11 +61,11 @@ async function seed() {
      RETURNING id`,
     [
       'Ngozi Nwosu',
-      'editor@umuora-archive.org',
+      'editor@ihiomaclan-archive.org',
       editorHash,
       sectionId,
       'Local journalist and editor documenting civic development and cultural events.',
-      'Umuora',
+      'Ihioma Clan',
     ]
   );
   const editorId = editor.rows[0].id;
@@ -77,11 +77,11 @@ async function seed() {
      RETURNING id`,
     [
       'Elder Emeka Obi',
-      'archive@umuora-archive.org',
+      'archive@ihiomaclan-archive.org',
       archiveHash,
       sectionId,
       'Retired school headmaster and custodian of oral histories and annual carnival photo logs.',
-      'Umuora',
+      'Ihioma Clan',
     ]
   );
   const archivistId = archivist.rows[0].id;
@@ -92,7 +92,7 @@ async function seed() {
      ON CONFLICT (email) DO NOTHING`,
     [
       'Amaka Eze (Diaspora Desk)',
-      'amaka@umuora-archive.org',
+      'amaka@ihiomaclan-archive.org',
       editorHash,
       sectionId,
       'London-based educator coordinating diaspora story submissions and archival translations.',
@@ -125,11 +125,11 @@ async function seed() {
     [
       'identity',
       {
-        platformName: 'Umuora Community Archive & News',
-        shortName: 'Umuora Archive',
+        platformName: 'Ihioma Clan Community Archive & News',
+        shortName: 'Ihioma Clan Archive',
         tagline: 'Preserving our carnival heritage, local history, and community stories for home and diaspora.',
-        communityLocation: 'Umuora Autonomous Community',
-        contactEmail: 'hello@umuora-archive.org',
+        communityLocation: 'Ihioma Clan',
+        contactEmail: 'hello@ihiomaclan-archive.org',
         annualHostingGoalNgn: 1800000,
         currency: 'NGN',
         adsEnabled: true,
@@ -164,7 +164,7 @@ async function seed() {
       slug: 'annual-cultural-carnival-2026-route-and-livestream',
       summary:
         'Organizers have released the official parade route, youth troupe lineup, and low-bandwidth audio/photo updates schedule so members abroad can follow every moment.',
-      body: `The Umuora Cultural Carnival Committee has published the finalized schedule for this year's annual celebration along the Palm Boulevard and Civic Square.\n\nParade bands representing all six quarters will assemble at 9:00 AM near the historic market junction, moving south toward the newly renovated town hall for the midday elders' address and masquerade showcase.\n\nBecause many members in London, Houston, Toronto, and across Nigeria rely on mobile connections, our volunteer media desk will upload compressed photo dispatches throughout the day alongside hourly text summaries directly to this platform's archive — eliminating the need to chase scattered clips across WhatsApp groups.\n\nVisitors attending in person are encouraged to park at the secondary school grounds and keep the emergency lane clear along East Avenue. Volunteer photographers wearing green archive lanyards are authorized to capture public parade moments; families may request removal of any image at any time via the community editor desk.`,
+      body: `The Ihioma Clan Cultural Carnival Committee has published the finalized schedule for this year's annual celebration along the Palm Boulevard and Civic Square.\n\nParade bands representing all six quarters will assemble at 9:00 AM near the historic market junction, moving south toward the newly renovated town hall for the midday elders' address and masquerade showcase.\n\nBecause many members in London, Houston, Toronto, and across Nigeria rely on mobile connections, our volunteer media desk will upload compressed photo dispatches throughout the day alongside hourly text summaries directly to this platform's archive — eliminating the need to chase scattered clips across WhatsApp groups.\n\nVisitors attending in person are encouraged to park at the secondary school grounds and keep the emergency lane clear along East Avenue. Volunteer photographers wearing green archive lanyards are authorized to capture public parade moments; families may request removal of any image at any time via the community editor desk.`,
       category: 'carnival',
       tags: ['carnival-2026', 'parade', 'diaspora', 'schedule'],
       img: `${baseMedia}/carnival-parade-2025.jpg`,
@@ -180,7 +180,7 @@ async function seed() {
       slug: 'new-civic-hall-and-reading-room-opened',
       summary:
         'Jointly funded by local town union levies and diaspora chapter pledges, the solar-powered hall now houses a quiet reading room and public meeting space.',
-      body: `After eighteen months of phased construction, the Umuora Civic Hall and Community Reading Room formally opened its doors this morning to residents, students, and visiting delegates.\n\nThe facility combines an open-air assembly hall with a ventilated archive and study wing equipped with solar lighting and charging points. Local historians and youth volunteers plan to use the back table every Saturday to digitize aging family photographs donated by elders.\n\nCommittee chair Chief O. Okeke thanked both home contributors and diaspora chapters whose transparent quarterly pledges covered roofing, electrical wiring, and seating. A printed ledger of contributions is available inside the hall and mirrored online on our Sponsorship & Transparency page.`,
+      body: `After eighteen months of phased construction, the Ihioma Clan Civic Hall and Community Reading Room formally opened its doors this morning to residents, students, and visiting delegates.\n\nThe facility combines an open-air assembly hall with a ventilated archive and study wing equipped with solar lighting and charging points. Local historians and youth volunteers plan to use the back table every Saturday to digitize aging family photographs donated by elders.\n\nCommittee chair Chief O. Okeke thanked both home contributors and diaspora chapters whose transparent quarterly pledges covered roofing, electrical wiring, and seating. A printed ledger of contributions is available inside the hall and mirrored online on our Sponsorship & Transparency page.`,
       category: 'development',
       tags: ['civic-hall', 'infrastructure', 'diaspora-pledges', 'library'],
       img: `${baseMedia}/town-hall-development.jpg`,
@@ -303,7 +303,7 @@ async function seed() {
       slug: 'how-our-market-square-became-gathering-heart',
       summary:
         'Tracing the civic evolution of the central square from a 1950s barter clearing to the modern home of town union assemblies and carnival finales.',
-      body: `Long before paved roads reached the outskirts of town, every major decision in Umuora passed beneath the canopy of the central shade tree.\n\nOral accounts recorded from elders born in the 1930s describe how neighboring quarters brought palm oil, woven baskets, and yams on rotating market days. As trade grew, the square naturally evolved into the neutral ground where disputes were mediated, announcements were sung by the town crier, and returning relatives were greeted.\n\nWhen the first permanent civic platform was raised in 1968, builders deliberately aligned the steps to face the old tree so that newer generations would never lose sight of where the elders sat.\n\nUnderstanding that spatial history explains why today’s carnival parade still concludes in the exact same compass direction — uniting modern celebration with seventy years of shared civic memory.`,
+      body: `Long before paved roads reached the outskirts of town, every major decision in Ihioma Clan passed beneath the canopy of the central shade tree.\n\nOral accounts recorded from elders born in the 1930s describe how neighboring quarters brought palm oil, woven baskets, and yams on rotating market days. As trade grew, the square naturally evolved into the neutral ground where disputes were mediated, announcements were sung by the town crier, and returning relatives were greeted.\n\nWhen the first permanent civic platform was raised in 1968, builders deliberately aligned the steps to face the old tree so that newer generations would never lose sight of where the elders sat.\n\nUnderstanding that spatial history explains why today’s carnival parade still concludes in the exact same compass direction — uniting modern celebration with seventy years of shared civic memory.`,
       category: 'history',
       seriesId: historySeriesId,
       tags: ['history-101', 'market-square', 'oral-history', 'elders'],
@@ -476,7 +476,7 @@ async function seed() {
         year: 2025,
         event: 'Annual Cultural Carnival',
         loc: 'Palm Boulevard',
-        contributor: 'Umuora Media Volunteer Desk',
+        contributor: 'Ihioma Clan Media Volunteer Desk',
         type: 'photo',
         url: `${baseMedia}/carnival-parade-2025.jpg`,
         thumb: `${baseMedia}/carnival-parade-2025-thumb.jpg`,
@@ -533,7 +533,7 @@ async function seed() {
         thumb: `${baseMedia}/historic-elders-1968-thumb.jpg`,
         extVideo: null,
         tags: ['1968', 'elders', 'sepia', 'market-square'],
-        rights: 'Donated to Umuora Digital Archive by the Obi family for permanent public education.',
+        rights: 'Donated to Ihioma Clan Digital Archive by the Obi family for permanent public education.',
         isPublic: true,
         views: 304,
       },
@@ -550,7 +550,7 @@ async function seed() {
         thumb: `${baseMedia}/historic-elders-1968-thumb.jpg`,
         extVideo: null,
         tags: ['transcript', 'oral-history', 'quarters', 'document'],
-        rights: 'Public educational record; quote with citation to Umuora Community Archive.',
+        rights: 'Public educational record; quote with citation to Ihioma Clan Community Archive.',
         isPublic: true,
         views: 112,
       },
@@ -584,7 +584,7 @@ async function seed() {
         thumb: `${baseMedia}/carnival-parade-2025-thumb.jpg`,
         extVideo: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
         tags: ['video', 'highlights', 'carnival-2024', 'diaspora'],
-        rights: 'Hosted externally to save bandwidth; credit Umuora Diaspora Media Collective.',
+        rights: 'Hosted externally to save bandwidth; credit Ihioma Clan Diaspora Media Collective.',
         isPublic: true,
         views: 184,
       },
@@ -675,7 +675,7 @@ async function seed() {
          suggested_year, suggested_event, suggested_collection_id, media_url, thumbnail_url, media_type, rights_confirmed, status)
        VALUES
          ($1, 'archive_media', '1979 Harvest Day Football Match Photo', 'We found a sharp black-and-white print from our late uncle’s album showing the East vs West quarter friendly match after the harvest festival.', 'Kelechi Mba', 'kelechi@example.com', 'Houston, TX (Diaspora)', 1979, 'Harvest Festival', $2, $3, $4, 'photo', TRUE, 'pending'),
-         ($1, 'news_tip', 'Community Health Outreach Extended to Two Days', 'The volunteer nurses association confirmed free blood pressure and malaria screening will run both Friday and Saturday at the Civic Hall annex.', 'Dr. Ifeoma Udoh', 'ifeoma@example.com', 'Umuora', 2026, 'Health Outreach', NULL, NULL, NULL, NULL, TRUE, 'pending')`,
+         ($1, 'news_tip', 'Community Health Outreach Extended to Two Days', 'The volunteer nurses association confirmed free blood pressure and malaria screening will run both Friday and Saturday at the Civic Hall annex.', 'Dr. Ifeoma Udoh', 'ifeoma@example.com', 'Ihioma Clan', 2026, 'Health Outreach', NULL, NULL, NULL, NULL, TRUE, 'pending')`,
       [sectionId, colHeritageId, `${baseMedia}/historic-elders-1968.jpg`, `${baseMedia}/historic-elders-1968-thumb.jpg`]
     );
   }
@@ -686,7 +686,7 @@ async function seed() {
     await pool.query(
       `INSERT INTO sponsors (name, tier, description, website_url, logo_text, annual_contribution_ngn, covers_label, is_active)
        VALUES
-         ('Umuora Diaspora Union (UK Chapter)', 'founding_patron', 'Annual patronage underwriting cloud object storage and off-site backups.', 'https://example.org', 'UDU·UK', 650000, 'Archive Storage & Backups', TRUE),
+         ('Ihioma Clan Diaspora Union (UK Chapter)', 'founding_patron', 'Annual patronage underwriting cloud object storage and off-site backups.', 'https://example.org', 'ICDU·UK', 650000, 'Archive Storage & Backups', TRUE),
          ('Palm Grove Community Pharmacy', 'annual_sponsor', 'Local family-owned business supporting reliable web hosting and domain renewal.', 'https://example.org', 'PGP', 350000, 'Web Hosting & Domain', TRUE),
          ('Eastern Heritage Friends Circle', 'diaspora_circle', 'Collective pledge by 14 alumni members funding digitization workshops.', 'https://example.org', 'EHFC', 320000, 'Digitization & Media Tools', TRUE),
          ('Okafor & Sons Building Materials', 'community_supporter', 'Supporting quarterly editor stipends and printing archival index cards.', 'https://example.org', 'O&S', 200000, 'Operations & Indexing', TRUE)`
@@ -743,9 +743,9 @@ async function seed() {
 
   console.log('Seed complete.');
   console.log('Demo credentials:');
-  console.log('  Super Admin:     admin@umuora-archive.org / AdminPass2026!');
-  console.log('  Editor:          editor@umuora-archive.org / EditorPass2026!');
-  console.log('  Archive Manager: archive@umuora-archive.org / ArchivePass2026!');
+  console.log('  Super Admin:     admin@ihiomaclan-archive.org / AdminPass2026!');
+  console.log('  Editor:          editor@ihiomaclan-archive.org / EditorPass2026!');
+  console.log('  Archive Manager: archive@ihiomaclan-archive.org / ArchivePass2026!');
   await pool.end();
 }
 

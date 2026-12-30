@@ -182,7 +182,7 @@ function SubmitFormContent() {
                 id="sub-location"
                 type="text"
                 className="input"
-                placeholder="e.g. Umuora or London, UK (Diaspora)"
+                placeholder="e.g. Ihioma Clan or London, UK (Diaspora)"
                 value={submitterLocation}
                 onChange={(e) => setSubmitterLocation(e.target.value)}
               />

@@ -20,7 +20,7 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: 'Umuora Community Archive & News — Heritage, Carnival & Stories',
+  title: 'Ihioma Clan Community Archive & News — Heritage, Carnival & Stories',
   description:
     'A community-sponsored digital platform preserving annual carnival media and local history, publishing news and educational blogs, and serving members at home and in the diaspora.',
 };

@@ -9,7 +9,7 @@ export const env = {
   databaseUrl:
     process.env.DATABASE_URL ||
     'postgresql://community_user:community_dev_password@localhost:5432/community_platform',
-  jwtSecret: process.env.JWT_SECRET || 'change-this-in-production-umuora-archive-secret-2026',
+  jwtSecret: process.env.JWT_SECRET || 'change-this-in-production-ihiomaclan-archive-secret-2026',
   corsOrigin: process.env.CORS_ORIGIN || 'http://localhost:3000',
   uploadDir: path.resolve(process.cwd(), process.env.UPLOAD_DIR || 'uploads'),
   maxUploadBytes: parseInt(process.env.MAX_UPLOAD_MB || '25', 10) * 1024 * 1024,

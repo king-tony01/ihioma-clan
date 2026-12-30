@@ -204,7 +204,7 @@ export default function SponsorshipPage() {
             </div>
             <div style={{ marginTop: '1.25rem', fontSize: '0.86rem' }}>
               Interested in sponsoring archive storage or digitization workshops? Contact{' '}
-              <strong>{data.settings?.identity?.contactEmail || 'hello@umuora-archive.org'}</strong>.
+              <strong>{data.settings?.identity?.contactEmail || 'hello@ihiomaclan-archive.org'}</strong>.
             </div>
           </div>
         )}

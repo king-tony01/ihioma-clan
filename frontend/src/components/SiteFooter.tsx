@@ -7,7 +7,7 @@ export function SiteFooter() {
       <div className="container">
         <div className="footer-grid">
           <div>
-            <div className="footer-title">Umuora Community Archive &amp; News</div>
+            <div className="footer-title">Ihioma Clan Community Archive &amp; News</div>
             <p style={{ fontSize: '0.88rem', lineHeight: 1.65, maxWidth: '34ch', margin: 0 }}>
               A lasting, community-sponsored digital home preserving annual carnival media, local
               history, timely news, and educational stories for members at home and abroad.
@@ -46,7 +46,7 @@ export function SiteFooter() {
 
         <div className="footer-bottom">
           <span>
-            &copy; {new Date().getFullYear()} Umuora Autonomous Community. Community owns all
+            &copy; {new Date().getFullYear()} Ihioma Clan. Community owns all
             domain &amp; archive records.
           </span>
           <span>Structured for future LGA &amp; state heritage network expansion.</span>

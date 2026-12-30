@@ -1,4 +1,4 @@
-# Community Digital Platform (Umuora Community Archive & News)
+# Community Digital Platform (Ihioma Clan Community Archive & News)
 
 A community-sponsored digital platform that preserves annual carnival media and local history, publishes community news and educational blog content, and gives diaspora members reliable, low-bandwidth access to archives.
 
@@ -92,9 +92,9 @@ npm run dev            # http://localhost:3000
 
 | Role | Email | Password |
 | :--- | :--- | :--- |
-| Super Admin | `admin@umuora-archive.org` | `AdminPass2026!` |
-| Editor | `editor@umuora-archive.org` | `EditorPass2026!` |
-| Archive Manager | `archive@umuora-archive.org` | `ArchivePass2026!` |
+| Super Admin | `admin@ihiomaclan-archive.org` | `AdminPass2026!` |
+| Editor | `editor@ihiomaclan-archive.org` | `EditorPass2026!` |
+| Archive Manager | `archive@ihiomaclan-archive.org` | `ArchivePass2026!` |
 
 ---
 
